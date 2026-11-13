@@ -29,6 +29,25 @@ builder.Services.AddScoped<IValidator<BrandUpdateDto>, BrandUpdateValidator>();
 builder.Services.AddScoped<IRepository<Brand>, BrandRepository>();
 builder.Services.AddKeyedScoped<ICommonService<BrandDto, BrandInsertDto, BrandUpdateDto>, BrandService>("brandService");
 
+builder.Services.AddScoped<IValidator<InventoryInsertDto>, InventoryInsertvalidation>();
+builder.Services.AddScoped<IValidator<InventoryUpdateDto>, InventoryUpdateValidator>();
+builder.Services.AddScoped<IRepository<Inventory>, InventoryRepository>();
+builder.Services.AddKeyedScoped<ICommonService<InventoryDto, InventoryInsertDto, InventoryUpdateDto>, InventoryService>("inventoryService");
+
+builder.Services.AddScoped<IValidator<SupplierInsertDto>, SupplierInsertValidator>();
+builder.Services.AddScoped<IValidator<SupplierUpdateDto>, SupplierUpdateValidator>();
+builder.Services.AddScoped<IRepository<Supplier>, SupplierRepository>();
+builder.Services.AddKeyedScoped<ICommonService<SupplierDto, SupplierInsertDto, SupplierUpdateDto>, SupplierService>("supplierService");
+
+builder.Services.AddScoped<IValidator<SaleInsertDto>, SaleInsertValidator>();
+builder.Services.AddScoped<IValidator<SaleUpdateDto>, SaleUpdateValidator>();
+builder.Services.AddScoped<IRepository<Sale>, SaleRepoitory>();
+builder.Services.AddKeyedScoped<ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>, SaleService>("inventoryService");
+
+
+
+
+
 
 builder.Services.AddHttpClient<IPostService, PostService>(c => 
 c.BaseAddress = new Uri(builder.Configuration["BaseUrlPost"]));

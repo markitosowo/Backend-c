@@ -47,6 +47,8 @@ public class BeerService : ICommonService<BeerDto, BeerInsertDto, BeerUpdateDto>
         return null;
     }
 
+
+
     public async Task<BeerDto> Add(BeerInsertDto beerInsertDto)
     {
         var beer = new Beer()
