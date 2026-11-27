@@ -87,9 +87,8 @@ public class SupplierService : ICommonService<SupplierDto, SupplierInsertDto, Su
             supplier.Phone = supplierUpdateDto.Phone;
             supplier.BrandId = supplierUpdateDto.BrandId;
             _supplierRepository.Update(supplier);
-            _supplierRepository.save();
-
             await _supplierRepository.save();
+
             var supplierDto = new SupplierDto()
             {
                 SupplierId = supplier.SupplierId,

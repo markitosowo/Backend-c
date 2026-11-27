@@ -14,7 +14,7 @@ public class Sale
 
 
     [Column(TypeName = "decimal(18,2)")]
-    public int UnitPrice { get; set; }
+    public decimal UnitPrice { get; set; }
 
 
     [Column(TypeName = "date")]
@@ -24,7 +24,7 @@ public class Sale
 
 
     [ForeignKey("InventoryId")]
-    public virtual Brand Inventory { get; set; }
+    public virtual Inventory Inventory { get; set; }
 
 
 

@@ -500,3 +500,4 @@ C:\Users\ixtaz\Documents\Martin Escuela\10mo cuatri\Sistemas Propietarios Pedro\
 C:\Users\ixtaz\Documents\Martin Escuela\10mo cuatri\Sistemas Propietarios Pedro\Dotnet\BackendP\obj\Debug\net10.0\Backend.pdb
 C:\Users\ixtaz\Documents\Martin Escuela\10mo cuatri\Sistemas Propietarios Pedro\Dotnet\BackendP\obj\Debug\net10.0\Backend.genruntimeconfig.cache
 C:\Users\ixtaz\Documents\Martin Escuela\10mo cuatri\Sistemas Propietarios Pedro\Dotnet\BackendP\obj\Debug\net10.0\ref\Backend.dll
+C:\Users\ixtaz\Documents\Martin Escuela\10mo cuatri\Sistemas Propietarios Pedro\Dotnet\BackendP\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

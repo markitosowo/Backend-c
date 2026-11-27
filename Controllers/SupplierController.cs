@@ -22,11 +22,11 @@ public class SupplierController : ControllerBase
         public SupplierController(
             IValidator<SupplierInsertDto> supplierInsertValidator,
             IValidator<SupplierUpdateDto> supplierUpdateValidator,
-            [FromKeyedServices("supplierService")] ICommonService<Supplier, SupplierInsertDto, SupplierUpdateDto> supplierService)
+            [FromKeyedServices("supplierService")] ICommonService<SupplierDto, SupplierInsertDto, SupplierUpdateDto> supplierService)
         {
             _supplierInsertValidator = supplierInsertValidator;
             _supplierUpdateValidator = supplierUpdateValidator;
-            _supplierService = supplierService;
+            _supplierService         = supplierService;
         }
         [HttpGet]
         public async Task<IEnumerable<SupplierDto>> Get() =>
@@ -36,7 +36,7 @@ public class SupplierController : ControllerBase
         public async Task<ActionResult<SupplierDto>> GetById(int id)
         {
             var supplier = await _supplierService.GetById(id);
-            return supplier == null ? NotFound() : Ok(beer);
+            return supplier == null ? NotFound() : Ok(supplier);
         }
 
         [HttpPost]
@@ -50,7 +50,7 @@ public class SupplierController : ControllerBase
             }
             var supplierDto = await _supplierService.Add(supplierInsertDto);
 
-            return CreatedAtAction(nameof(GetById), new { id = supplierDto.Id }, supplierDto);
+            return CreatedAtAction(nameof(GetById), new { id = supplierDto.SupplierId }, supplierDto);
         }
 
 

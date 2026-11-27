@@ -1,10 +1,13 @@
+using System.Text;
 using Backend.DTOs;
 using Backend.Models;
 using Backend.Repository;
 using Backend.Services;
 using Backend.Validators;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,14 +45,31 @@ builder.Services.AddKeyedScoped<ICommonService<SupplierDto, SupplierInsertDto, S
 builder.Services.AddScoped<IValidator<SaleInsertDto>, SaleInsertValidator>();
 builder.Services.AddScoped<IValidator<SaleUpdateDto>, SaleUpdateValidator>();
 builder.Services.AddScoped<IRepository<Sale>, SaleRepoitory>();
-builder.Services.AddKeyedScoped<ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>, SaleService>("inventoryService");
+builder.Services.AddKeyedScoped<ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>, SaleService>("saleService");
+
+
+builder.Services.AddScoped<IValidator<LoginDto>, LoginValidator>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidateAudience = true,
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+        };
+    });
+builder.Services.AddAuthorization();
 
 
 
-
-
-
-builder.Services.AddHttpClient<IPostService, PostService>(c => 
+builder.Services.AddHttpClient<IPostService, PostService>(c =>
 c.BaseAddress = new Uri(builder.Configuration["BaseUrlPost"]));
 builder.Services.AddDbContext<StoreContext>(options =>
 {

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ixtaz\\Documents\\Martin Escuela\\10mo cuatri\\Sistemas Propietarios Pedro\\Dotnet\\BackendP\\Backend.csproj": {}
+    "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ixtaz\\Documents\\Martin Escuela\\10mo cuatri\\Sistemas Propietarios Pedro\\Dotnet\\BackendP\\Backend.csproj": {
+    "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ixtaz\\Documents\\Martin Escuela\\10mo cuatri\\Sistemas Propietarios Pedro\\Dotnet\\BackendP\\Backend.csproj",
+        "projectUniqueName": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj",
         "projectName": "Backend",
-        "projectPath": "C:\\Users\\ixtaz\\Documents\\Martin Escuela\\10mo cuatri\\Sistemas Propietarios Pedro\\Dotnet\\BackendP\\Backend.csproj",
-        "packagesPath": "C:\\Users\\ixtaz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ixtaz\\Documents\\Martin Escuela\\10mo cuatri\\Sistemas Propietarios Pedro\\Dotnet\\BackendP\\obj\\",
+        "projectPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj",
+        "packagesPath": "C:\\Users\\mar_6\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\ixtaz\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\mar_6\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -49,6 +49,10 @@
             "FluentValidation": {
               "target": "Package",
               "version": "[12.2.0, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[10.0.0, )"
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",

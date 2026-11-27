@@ -5,148 +5,120 @@ using Backend.Repository;
 
 namespace Backend.Services;
 
-public class SaleService: ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>
+public class SaleService : ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>
 {
+    private readonly IRepository<Sale> _saleRepository;
 
-    private IRepository<Sale> _saleRepository;
-
-    public SaleService(IRepository<Supplier> salerRepository)
+    public SaleService(IRepository<Sale> saleRepository)
     {
-        _saleRepository = salerRepository;
+        _saleRepository = saleRepository;
     }
 
-    //--------------------------------------------------
-
-    public async Task<IEnumerable<SupplierDto>> Get()
-
+    public async Task<IEnumerable<SaleDto>> Get()
     {
-        var sales = await salerRepository.Get();
-        return suppliers.Select(
-                b => new SupplierDto
-                {
-                    SupplierId = b.SupplierId,
-                    Name = b.Name,
-                    Country = b.Country,
-                    Phone = b.Phone,
-                    BrandId = b.BrandId
-
-                }
-         );
-    }
-
-    public async Task<SupplierDto> GetById(int id)
-    {
-        var supplier = await _supplierRepository.GetById(id);
-        if (supplier != null)
+        var sales = await _saleRepository.Get();
+        return sales.Select(sale => new SaleDto
         {
-            var supplierDto = new SupplierDto
+            SaleId = sale.SaleId,
+            InventoryId = sale.InventoryId,
+            Quantity = sale.Quantity,
+            UnitPrice = sale.UnitPrice,
+            SaleDate = sale.SaleDate,
+            ClientName = sale.ClientName
+        });
+    }
+
+    public async Task<SaleDto> GetById(int id)
+    {
+        var sale = await _saleRepository.GetById(id);
+        if (sale != null)
+        {
+            return new SaleDto
             {
-                SupplierId = supplier.SupplierId,
-                Name = supplier.Name,
-                Country = supplier.Country,
-                Phone = supplier.Phone,
-                BrandId = supplier.BrandId,
-
-
+                SaleId = sale.SaleId,
+                InventoryId = sale.InventoryId,
+                Quantity = sale.Quantity,
+                UnitPrice = sale.UnitPrice,
+                SaleDate = sale.SaleDate,
+                ClientName = sale.ClientName
             };
-            return supplierDto;
         }
+
         return null;
     }
 
-    public async Task<SupplierDto> Add(SupplierInsertDto supplierInsertDto)
+    public async Task<SaleDto> Add(SaleInsertDto saleInsertDto)
     {
-        var supplier = new Supplier()
+        var sale = new Sale
         {
-            Name = supplierInsertDto.Name,
-            Country = supplierInsertDto.Country,
-            Phone = supplierInsertDto.Phone,
-            BrandId = supplierInsertDto.BrandId
+            InventoryId = saleInsertDto.InventoryId,
+            Quantity = saleInsertDto.Quantity,
+            UnitPrice = saleInsertDto.UnitPrice,
+            SaleDate = saleInsertDto.SaleDate,
+            ClientName = saleInsertDto.ClientName
         };
-        await _supplierRepository.Add(supplier);
-        await _supplierRepository.save();
-        var supplierDto = new SupplierDto()
-        {
-            SupplierId = supplier.SupplierId,
-            Name = supplier.Name,
-            Country = supplier.Country,
-            Phone = supplier.Phone,
-            BrandId = supplier.BrandId
 
+        await _saleRepository.Add(sale);
+        await _saleRepository.save();
+
+        return new SaleDto
+        {
+            SaleId = sale.SaleId,
+            InventoryId = sale.InventoryId,
+            Quantity = sale.Quantity,
+            UnitPrice = sale.UnitPrice,
+            SaleDate = sale.SaleDate,
+            ClientName = sale.ClientName
         };
-        return supplierDto;
     }
 
-    public async Task<SupplierDto> Update(int id, SupplierUpdateDto supplierUpdateDto)
+    public async Task<SaleDto> Update(int id, SaleUpdateDto saleUpdateDto)
     {
-        var supplier = await _supplierRepository.GetById(id);
-        if (supplier != null)
+        var sale = await _saleRepository.GetById(id);
+        if (sale != null)
         {
-            supplier.Name = supplierUpdateDto.Name;
-            supplier.Country = supplierUpdateDto.Country;
-            supplier.Phone = supplierUpdateDto.Phone;
-            supplier.BrandId = supplierUpdateDto.BrandId;
-            _supplierRepository.Update(supplier);
-            _supplierRepository.save();
+            sale.InventoryId = saleUpdateDto.InventoryId;
+            sale.Quantity = saleUpdateDto.Quantity;
+            sale.UnitPrice = saleUpdateDto.UnitPrice;
+            sale.SaleDate = saleUpdateDto.SaleDate;
+            sale.ClientName = saleUpdateDto.ClientName;
 
-            await _supplierRepository.save();
-            var supplierDto = new SupplierDto()
+            _saleRepository.Update(sale);
+            await _saleRepository.save();
+
+            return new SaleDto
             {
-                SupplierId = supplier.SupplierId,
-                Name = supplier.Name,
-                Country = supplier.Country,
-                Phone = supplier.Phone,
-                BrandId = supplier.BrandId
-
+                SaleId = sale.SaleId,
+                InventoryId = sale.InventoryId,
+                Quantity = sale.Quantity,
+                UnitPrice = sale.UnitPrice,
+                SaleDate = sale.SaleDate,
+                ClientName = sale.ClientName
             };
-            return supplierDto;
-        }
-
-        return null;
-    }
-    public async Task<SupplierDto> Delete(int id)
-    {
-        var supplier = await _supplierRepository.GetById(id);
-        if (supplier != null)
-        {
-            _supplierRepository.Delete(supplier);
-            await _supplierRepository.save();
-            var supplierDto = new SupplierDto
-            {
-                SupplierId = supplier.SupplierId,
-                Name = supplier.Name,
-                Country = supplier.Country,
-                Phone = supplier.Phone,
-                BrandId = supplier.BrandId
-            };
-            return supplierDto;
         }
 
         return null;
     }
 
-    Task<IEnumerable<SaleDto>> ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>.Get()
+    public async Task<SaleDto> Delete(int id)
     {
-        throw new NotImplementedException();
-    }
+        var sale = await _saleRepository.GetById(id);
+        if (sale != null)
+        {
+            _saleRepository.Delete(sale);
+            await _saleRepository.save();
 
-    Task<SaleDto> ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>.GetById(int id)
-    {
-        throw new NotImplementedException();
-    }
+            return new SaleDto
+            {
+                SaleId = sale.SaleId,
+                InventoryId = sale.InventoryId,
+                Quantity = sale.Quantity,
+                UnitPrice = sale.UnitPrice,
+                SaleDate = sale.SaleDate,
+                ClientName = sale.ClientName
+            };
+        }
 
-    public Task<SaleDto> Add(SaleInsertDto beerInsert)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<SaleDto> Update(int id, SaleUpdateDto beerUpdateDto)
-    {
-        throw new NotImplementedException();
-    }
-
-    Task<SaleDto> ICommonService<SaleDto, SaleInsertDto, SaleUpdateDto>.Delete(int id)
-    {
-        throw new NotImplementedException();
+        return null;
     }
 }
