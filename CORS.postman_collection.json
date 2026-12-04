@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "CORS",
+    "description": "Pruebas de CORS contra la API Backend (perfil http, puerto 5044).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5044" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1 - Preflight OPTIONS /api/beer (origen permitido)",
+      "request": {
+        "method": "OPTIONS",
+        "header": [
+          { "key": "Origin", "value": "http://localhost:3000" },
+          { "key": "Access-Control-Request-Method", "value": "GET" },
+          { "key": "Access-Control-Request-Headers", "value": "authorization" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/beer",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "beer"]
+        }
+      }
+    },
+    {
+      "name": "2 - GET /api/people/all (origen permitido 3000)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "http://localhost:3000" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/people/all",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "people", "all"]
+        }
+      }
+    },
+    {
+      "name": "3 - GET /api/people/all (origen rechazado 9999)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "http://localhost:9999" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/people/all",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "people", "all"]
+        }
+      }
+    },
+    {
+      "name": "4 - POST /api/auth/login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    pm.collectionVariables.set('token', pm.response.json().token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": \"admin\",\n  \"password\": \"12345\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "5 - GET /api/beer con token (origen permitido)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Origin", "value": "http://localhost:3000" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/beer",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "beer"]
+        }
+      }
+    }
+  ]
+}

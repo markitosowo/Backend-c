@@ -3318,11 +3318,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj",
+      "projectUniqueName": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\Backend-c\\Backend.csproj",
       "projectName": "Backend",
-      "projectPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\Backend.csproj",
+      "projectPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\Backend-c\\Backend.csproj",
       "packagesPath": "C:\\Users\\mar_6\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\BackendP\\obj\\",
+      "outputPath": "C:\\Users\\mar_6\\OneDrive\\Desktop\\BackendP\\Backend-c\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\mar_6\\AppData\\Roaming\\NuGet\\NuGet.Config"
